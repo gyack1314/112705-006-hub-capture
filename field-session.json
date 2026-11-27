@@ -1,0 +1,295 @@
+{
+  "inventory": {
+    "hub": {
+      "microframe_bytes": 760,
+      "ma": 810
+    },
+    "branches": {
+      "left": {
+        "microframe_bytes": 600,
+        "ma": 590
+      },
+      "right": {
+        "microframe_bytes": 500,
+        "ma": 430
+      }
+    },
+    "profiles": {
+      "fast": {
+        "bytes": 440,
+        "ma": 340,
+        "precision": 1
+      },
+      "slow": {
+        "bytes": 210,
+        "ma": 225,
+        "precision": 3
+      },
+      "stream": {
+        "bytes": 380,
+        "ma": 305,
+        "precision": 1
+      },
+      "bulk": {
+        "bytes": 145,
+        "ma": 110,
+        "precision": 5
+      }
+    }
+  },
+  "events": [
+    [
+      0,
+      "l1",
+      "plug",
+      {
+        "serial": "wave-a",
+        "branch": "left",
+        "address": 5,
+        "boot": "a1",
+        "kind": "iso",
+        "profiles": [
+          "fast",
+          "slow"
+        ]
+      }
+    ],
+    [
+      0,
+      "r1",
+      "plug",
+      {
+        "serial": "bulk-b",
+        "branch": "right",
+        "address": 6,
+        "boot": "b1",
+        "kind": "bulk",
+        "profiles": [
+          "bulk"
+        ]
+      }
+    ],
+    [
+      1,
+      "l1",
+      "adopted",
+      {
+        "boot": "a1",
+        "alt": "fast",
+        "from_frame": 10
+      }
+    ],
+    [
+      1,
+      "r1",
+      "adopted",
+      {
+        "boot": "b1",
+        "alt": "bulk",
+        "from_frame": 10
+      }
+    ],
+    [
+      2,
+      "desk",
+      "capture",
+      {
+        "id": "series-a",
+        "scope": [
+          "wave-a",
+          "bulk-b"
+        ],
+        "window": [
+          10,
+          25
+        ],
+        "max_precision": 3,
+        "allow_downshift": true
+      }
+    ],
+    [
+      3,
+      "l2",
+      "plug",
+      {
+        "serial": "wave-c",
+        "branch": "left",
+        "address": 7,
+        "boot": "c1",
+        "kind": "iso",
+        "profiles": [
+          "stream"
+        ]
+      }
+    ],
+    [
+      4,
+      "desk",
+      "capture",
+      {
+        "id": "series-c",
+        "scope": [
+          "wave-c"
+        ],
+        "window": [
+          12,
+          22
+        ],
+        "max_precision": 1
+      }
+    ],
+    [
+      5,
+      "l1",
+      "change_ack",
+      {
+        "boot": "a1",
+        "alt": "slow",
+        "intended_frame": 14
+      }
+    ],
+    [
+      6,
+      "l1",
+      "samples",
+      {
+        "boot": "a1",
+        "alt": "fast",
+        "frames": {
+          "13": [
+            4,
+            7
+          ],
+          "14": [
+            6,
+            8
+          ],
+          "16": [
+            9,
+            2
+          ]
+        }
+      }
+    ],
+    [
+      7,
+      "l1",
+      "adopted",
+      {
+        "boot": "a1",
+        "alt": "slow",
+        "from_frame": 17
+      }
+    ],
+    [
+      7,
+      "r1",
+      "samples",
+      {
+        "boot": "b1",
+        "alt": "bulk",
+        "frames": {
+          "11": [
+            2
+          ],
+          "12": [
+            3
+          ]
+        }
+      }
+    ],
+    [
+      8,
+      "l1",
+      "disconnect",
+      {}
+    ],
+    [
+      9,
+      "l1",
+      "unplug",
+      {
+        "serial": "wave-a",
+        "boot": "a1",
+        "last_frame": 18
+      }
+    ],
+    [
+      10,
+      "l1",
+      "plug",
+      {
+        "serial": "wave-a",
+        "branch": "left",
+        "address": 5,
+        "boot": "a2",
+        "kind": "iso",
+        "profiles": [
+          "fast",
+          "slow"
+        ]
+      }
+    ],
+    [
+      11,
+      "r1",
+      "samples",
+      {
+        "boot": "b1",
+        "alt": "bulk",
+        "frames": {
+          "11": [
+            2
+          ]
+        }
+      }
+    ],
+    [
+      12,
+      "l1",
+      "samples",
+      {
+        "boot": "a2",
+        "alt": "slow",
+        "frames": {
+          "15": [
+            7
+          ],
+          "16": [
+            5
+          ]
+        }
+      }
+    ],
+    [
+      12,
+      "r1",
+      "samples",
+      {
+        "boot": "b1",
+        "alt": "bulk",
+        "frames": {
+          "15": [
+            8
+          ]
+        }
+      }
+    ],
+    [
+      13,
+      "desk",
+      "inspect",
+      {
+        "series": [
+          "series-a",
+          "series-c"
+        ],
+        "ports": [
+          "l1",
+          "l2",
+          "r1"
+        ]
+      }
+    ]
+  ]
+}
